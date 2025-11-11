@@ -1,0 +1,39 @@
+import { useState } from 'react';
+import axios from 'axios';
+
+export default function ServiceForm({ customer }) {
+  const [type, setType] = useState('Basic');
+  const [parts, setParts] = useState('');
+  const [remarks, setRemarks] = useState('');
+
+  async function handleSubmit() {
+    await axios.post('/api/services', {
+      customer_id: customer.id,
+      type,
+      parts_used: parts,
+      remarks
+    });
+    alert('Service recorded!');
+  }
+
+  return (
+    <div style={{ marginTop: '10px' }}>
+      <label>Type of Service:
+        <select value={type} onChange={(e) => setType(e.target.value)}>
+          <option>Basic</option>
+          <option>Full</option>
+        </select>
+      </label>
+      <br/>
+      <label>Parts Replaced (comma-separated):
+        <input type="text" value={parts} onChange={e=>setParts(e.target.value)} />
+      </label>
+      <br/>
+      <label>Remarks:
+        <input type="text" value={remarks} onChange={e=>setRemarks(e.target.value)} />
+      </label>
+      <br/>
+      <button onClick={handleSubmit}>Save Service</button>
+    </div>
+  )
+}

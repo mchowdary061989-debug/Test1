@@ -1,0 +1,22 @@
+import { useEffect, useState } from 'react';
+import axios from 'axios';
+import CustomerCard from '../components/CustomerCard';
+
+export default function Customers() {
+  const [customers, setCustomers] = useState([]);
+
+  useEffect(() => {
+    async function fetchCustomers() {
+      const res = await axios.get('/api/customers');
+      setCustomers(res.data);
+    }
+    fetchCustomers();
+  }, []);
+
+  return (
+    <div style={{ padding: '20px' }}>
+      <h1>Customer Service</h1>
+      {customers.map(c => <CustomerCard key={c.id} customer={c} />)}
+    </div>
+  )
+}

@@ -1,0 +1,5 @@
+export function calculateNextServiceDate(installDate, intervalDays) {
+    const date = new Date(installDate);
+    date.setDate(date.getDate() + intervalDays);
+    return date.toISOString().split('T')[0];
+}

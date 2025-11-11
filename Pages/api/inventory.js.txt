@@ -1,0 +1,16 @@
+import pool from '../../utils/db';
+
+export default async function handler(req, res) {
+  if(req.method === 'GET') {
+    const result = await pool.query('SELECT * FROM inventory ORDER BY part_name ASC');
+    res.status(200).json(result.rows);
+  } else if(req.method === 'POST') {
+    const { part_name, quantity, unit_cost, usage_type } = req.body;
+    const result = await pool.query(
+      `INSERT INTO inventory(part_name, quantity, unit_cost, usage_type)
+       VALUES($1,$2,$3,$4) RETURNING *`,
+       [part_name, quantity, unit_cost, usage_type || 'service']
+    );
+    res.status(200).json(result.rows[0]);
+  }
+}

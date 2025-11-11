@@ -1,0 +1,25 @@
+import { useState } from 'react';
+import ServiceForm from './ServiceForm';
+
+export default function CustomerCard({ customer }) {
+  const [showForm, setShowForm] = useState(false);
+
+  const today = new Date();
+  const nextService = new Date(customer.next_service_date);
+  const diffDays = Math.ceil((nextService - today) / (1000 * 60 * 60 * 24));
+
+  let status = '🟢';
+  if(diffDays <= 7) status = '🔴';
+  else if(diffDays <= 15) status = '🟡';
+
+  return (
+    <div style={{ border: '1px solid #ccc', padding: '15px', margin: '10px' }}>
+      <h3>{customer.name} {status}</h3>
+      <p>Contact: {customer.phone}</p>
+      <p>Install Date: {customer.install_date}</p>
+      <p>Next Service: {customer.next_service_date}</p>
+      <button onClick={() => setShowForm(!showForm)}>Fill Service Form</button>
+      {showForm && <ServiceForm customer={customer} />}
+    </div>
+  )
+}
